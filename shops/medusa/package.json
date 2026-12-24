@@ -1,0 +1,6 @@
+{
+  "name": "paisaproof-shop-medusa",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@medusajs/utils": "2.25.4" }
+}

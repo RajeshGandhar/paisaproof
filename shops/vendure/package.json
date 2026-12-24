@@ -1,0 +1,6 @@
+{
+  "name": "paisaproof-shop-vendure",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@vendure/core": "3.9.0" }
+}

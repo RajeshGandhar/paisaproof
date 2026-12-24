@@ -1,0 +1,6 @@
+{
+  "name": "paisaproof-shop-evershop",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@evershop/evershop": "2.4.0" }
+}

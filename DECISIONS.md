@@ -8,3 +8,6 @@
 6. **The web page uses a small local server that calls the Lean executable.** A JavaScript copy of the maths for the browser would break the "no second copy" rule.
 7. **Shop packages are installed with `--ignore-scripts`.** Install scripts of hundreds of packages do not need to run here.
 8. **Commits use a repository-local placeholder identity.** No global Git identity was set, and the owner's address should not enter history without their say.
+9. **Shops are driven in-process, with only database lookups replaced.** EverShop reads its tax mode from process-wide config, so each mode gets its own process. EverShop takes one coupon per cart and whole-number percentages, so orders shared by all three shops have at most one discount.
+10. **A shop is first compared with itself.** This needs no model of ours, so a difference cannot be our mistake. It also showed that Vendure's per-line refund route is deprecated before anything was called a bug.
+11. **Known gap, to fix before check 5: the Medusa adapter keeps its own running total between promotions.** The unmodified helper computes each share, but the loop around it lives in `@medusajs/promotion`. The adapter must call that package instead, because adapters may not do price arithmetic.

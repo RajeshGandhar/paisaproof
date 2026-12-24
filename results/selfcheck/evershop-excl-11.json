@@ -1,0 +1,34 @@
+{
+ "shop": "evershop",
+ "version": "2.4.0",
+ "mode": "excl",
+ "seed": 11,
+ "orders": 50000,
+ "errors": 0,
+ "fractionalTotals": 0,
+ "lineSumDiffers": 9351,
+ "refundableLines": 0,
+ "refundTooLow": 0,
+ "refundTooHigh": 0,
+ "maxTooHigh": 0,
+ "maxTooLow": 0,
+ "examples": {
+  "lineSumDiffers": {
+   "order": {
+    "taxInclusive": false,
+    "shipping": 0,
+    "lines": [
+     {
+      "unitPrice": 405,
+      "qty": 2,
+      "taxBp": 500
+     }
+    ],
+    "discounts": []
+   },
+   "total": 851,
+   "linesPlusShipping": 850
+  }
+ },
+ "seconds": 19.785
+}

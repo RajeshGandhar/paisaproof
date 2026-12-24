@@ -1,0 +1,62 @@
+{
+ "shop": "vendure",
+ "version": "3.9.0",
+ "mode": "incl",
+ "seed": 11,
+ "orders": 50000,
+ "errors": 0,
+ "fractionalTotals": 0,
+ "lineSumDiffers": 0,
+ "refundableLines": 124838,
+ "refundTooLow": 20885,
+ "refundTooHigh": 31481,
+ "maxTooHigh": 4,
+ "maxTooLow": 4,
+ "examples": {
+  "refundTooLow": {
+   "order": {
+    "taxInclusive": true,
+    "shipping": 500,
+    "lines": [
+     {
+      "unitPrice": 1,
+      "qty": 3,
+      "taxBp": 2800
+     }
+    ],
+    "discounts": [
+     {
+      "kind": "percent",
+      "bp": 6100
+     }
+    ]
+   },
+   "line": 0,
+   "paid": 1,
+   "refunded": 0
+  },
+  "refundTooHigh": {
+   "order": {
+    "taxInclusive": true,
+    "shipping": 0,
+    "lines": [
+     {
+      "unitPrice": 1,
+      "qty": 2,
+      "taxBp": 2000
+     }
+    ],
+    "discounts": [
+     {
+      "kind": "percent",
+      "bp": 6100
+     }
+    ]
+   },
+   "line": 0,
+   "paid": 1,
+   "refunded": 2
+  }
+ },
+ "seconds": 3.838
+}

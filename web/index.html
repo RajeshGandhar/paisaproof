@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaisaProof order slip</title>
+<style>
+:root{--desk:#dfe6ee;--slip:#fff;--ink:#16204d;--soft:#55608a;--line:#b9c3dc;--dup:#fbdde6;--dupline:#e2a3b6;--mark:#fff3a6;--bad:#a3123a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1,h2{font-family:Bahnschrift,"DIN Alternate","Franklin Gothic Medium",sans-serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:2.1rem;max-width:22ch}
+header p{max-width:62ch;margin:10px 0 26px;color:var(--soft)}
+h2{font-size:1.2rem;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.95fr);gap:22px;align-items:start}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 18px;padding:10px 0 0;min-width:0}
+legend{font-weight:600;padding:0 8px 0 0}
+.row{display:grid;gap:8px;margin-bottom:8px;align-items:end}
+.lines .row{grid-template-columns:1.4fr .8fr .9fr 34px}.disc .row{grid-template-columns:1.1fr 1fr 1fr .8fr 34px}
+label{display:block;font-size:.82rem;color:var(--soft);min-width:0}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--slip);border:1px solid var(--line);border-radius:3px;padding:6px 7px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:3px;padding:6px 12px;cursor:pointer}
+button.x{border-color:var(--line);padding:6px 0;height:38px}
+button:hover{background:var(--mark)}
+:focus-visible{outline:3px solid #3a55d9;outline-offset:2px}
+.slip{background:var(--slip);padding:20px 20px 26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),97% 100%,94% calc(100% - 9px),91% 100%,88% calc(100% - 9px),85% 100%,82% calc(100% - 9px),79% 100%,76% calc(100% - 9px),73% 100%,70% calc(100% - 9px),67% 100%,64% calc(100% - 9px),61% 100%,58% calc(100% - 9px),55% 100%,52% calc(100% - 9px),49% 100%,46% calc(100% - 9px),43% 100%,40% calc(100% - 9px),37% 100%,34% calc(100% - 9px),31% 100%,28% calc(100% - 9px),25% 100%,22% calc(100% - 9px),19% 100%,16% calc(100% - 9px),13% 100%,10% calc(100% - 9px),7% 100%,4% calc(100% - 9px),0 100%)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:400;font-size:.82rem;color:var(--soft);text-align:right;padding:4px 0 4px 8px}
+td{text-align:right;padding:5px 0 5px 8px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.rule{display:flex;width:100%;justify-content:space-between;gap:12px;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 6px;text-align:left}
+.rule b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rule[aria-pressed=true]{background:var(--dup)}
+.total{font-size:1.35rem}
+.dup{background:var(--dup);padding:20px;border-left:6px dotted var(--desk);position:sticky;top:16px;min-width:0}
+.dup p{margin:0 0 12px}
+.dup details{border-top:1px solid var(--dupline);padding:10px 0}
+.dup summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.5 Consolas,"Cascadia Mono",monospace;margin:8px 0 0}
+.refund{display:grid;grid-template-columns:1fr auto auto;gap:8px 10px;align-items:center;margin:8px 0}
+.refund button{padding:4px 10px}
+#err{color:var(--bad);font-weight:600;min-height:1.5em}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.dup{position:static;border-left:0;border-top:6px dotted var(--desk)}}
+@media(max-width:520px){.disc .row{grid-template-columns:1fr 1fr 34px}}
+</style>
+</head>
+<body><main>
+<header><h1>Build an order. See which proof covers each amount.</h1>
+<p>Every amount on the white slip comes from a program compiled from Lean 4 definitions. Choose a row to read its rule, and the theorem that holds for every possible order.</p></header>
+<div class="cols">
+<form id="form" onsubmit="return false">
+  <h2>Order</h2>
+  <fieldset class="lines"><legend>Products</legend><div id="lines"></div><button type="button" id="addLine">Add product</button></fieldset>
+  <fieldset class="disc"><legend>Discounts and coupons</legend><div id="discounts"></div><button type="button" id="addDisc">Add discount</button> <button type="button" id="flip">Reverse the list</button></fieldset>
+  <fieldset><legend>Tax, shipping, payment</legend>
+    <label>Prices <select id="incl"><option value="0">do not include tax</option><option value="1">include tax</option></select></label>
+    <div class="row" style="grid-template-columns:1fr 1fr;margin-top:8px"><label>Shipping (₹)<input id="ship" value="49.00" inputmode="decimal"></label><label>Shipping tax (%)<input id="shipTax" value="18" inputmode="decimal"></label></div>
+    <label>Pay first with gift card (₹)<input id="gift" value="500.00" inputmode="decimal"></label></fieldset>
+</form>
+<div><section class="slip" aria-live="polite"><h2>Order slip</h2><div id="err"></div><div id="slip"></div></section></div>
+<aside class="dup" id="dup" aria-live="polite"></aside>
+</div></main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const theorems = await (await fetch('/theorems.json')).json();
+const lines = [['199.99', 3, '18'], ['33.35', 7, '5']], discounts = [['percent', '10', '100', 0], ['fixed', '25', '', 0]];
+let refunds = [], open = 'total', last;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const rs = n => '₹' + String(Math.trunc(n / 100)).replace(/\B(?=(\d{3})+$)/g, ',') + '.' + String(n % 100).padStart(2, '0');
+const units = (s, name) => {                          // "199.99" to 19999, without floating point
+  const m = String(s).trim().match(/^(\d{1,9})(?:\.(\d{1,2}))?$/);
+  if (!m) throw new Error(`${name}: enter a number with at most two decimals.`);
+  return Number(m[1] + (m[2] ?? '').padEnd(2, '0'));
+};
+const RULES = {
+  discount: ['Discounts with the same priority are worked out on the same amount and added. A cap limits one coupon. Together they can never take more than there is, and the next priority starts from what is left.', ['total_never_negative', 'discount_order_irrelevant']],
+  lines: ['The order discount is spread over the products by running totals, so no paisa is lost or created. Then each product is taxed once and rounded once.', ['discount_shares_add_up', 'line_discount_le']],
+  tax: ['Tax is the rate you typed, rounded to the nearest paisa on each product, halves up. This is a definition, not a theorem: a proof cannot tell you which rate the law wants.', []],
+  total: ['The total is worked out from the discounted subtotal, tax and shipping. The product amounts are worked out separately. The proof says they always meet.', ['line_shares_add_up', 'total_never_negative']],
+  payments: ['The gift card pays what it can. The last payment covers the rest.', ['payments_add_up']],
+  refunds: ['A refund is the difference between two running totals, never a rounded unit price times a quantity. Asking for more units than are left is refused.', ['refunds_never_exceed_paid', 'full_refund_returns_paid', 'tenders_conserved']],
+};
+function form() {
+  $('lines').innerHTML = lines.map((l, i) => `<div class="row"><label>Price (₹)<input data-l="${i},0" value="${esc(l[0])}" inputmode="decimal"></label><label>Quantity<input data-l="${i},1" type="number" min="1" max="99" value="${esc(l[1])}"></label><label>Tax (%)<input data-l="${i},2" value="${esc(l[2])}" inputmode="decimal"></label><button type="button" class="x" data-dl="${i}" aria-label="Remove product ${i + 1}">✕</button></div>`).join('');
+  $('discounts').innerHTML = discounts.map((d, i) => `<div class="row"><label>Type<select data-d="${i},0"><option value="percent">percent</option><option value="fixed"${d[0] === 'fixed' ? ' selected' : ''}>rupees</option></select></label><label>Value<input data-d="${i},1" value="${esc(d[1])}" inputmode="decimal"></label><label>Cap (₹)<input data-d="${i},2" value="${esc(d[2])}" placeholder="none" inputmode="decimal"></label><label>Priority<input data-d="${i},3" type="number" min="0" max="15" value="${esc(d[3])}"></label><button type="button" class="x" data-dd="${i}" aria-label="Remove discount ${i + 1}">✕</button></div>`).join('');
+}
+const order = () => ({
+  taxInclusive: $('incl').value === '1', shipping: units($('ship').value, 'Shipping'), shippingTaxBp: units($('shipTax').value, 'Shipping tax'),
+  lines: lines.map((l, i) => ({ unitPrice: units(l[0], `Price of product ${i + 1}`), qty: Number(l[1]), taxBp: units(l[2], `Tax of product ${i + 1}`) })),
+  discounts: discounts.map((d, i) => ({ kind: d[0], value: units(d[1], `Value of discount ${i + 1}`), priority: Number(d[3]), ...(String(d[2]).trim() ? { cap: units(d[2], `Cap of discount ${i + 1}`) } : {}) })),
+  tenders: [units($('gift').value, 'Gift card')],
+});
+let turn = 0;
+async function update() {
+  const mine = ++turn;
+  try {
+    const r = await fetch('/quote', { method: 'POST', body: JSON.stringify({ order: order(), refunds }) });
+    if (!r.ok) throw new Error(await r.text());
+    const q = await r.json();
+    if (mine === turn) { last = q; $('err').textContent = ''; slip(); }
+  } catch (e) { if (mine === turn) $('err').textContent = e.message; }
+}
+const rule = (key, label, amount, cls = '') => `<button type="button" class="rule ${cls}" data-rule="${key}" aria-pressed="${open === key}"><span>${label}</span><b>${amount}</b></button>`;
+function slip() {
+  const q = last, name = i => i < q.lines.length ? `Product ${i + 1}` : 'Shipping';
+  const parts = [...q.lines, q.shipping], done = parts.map(() => 0);
+  let back = 0;
+  q.refunds.forEach((r, k) => { if (r) { done[refunds[k].item] += refunds[k].qty; back += r.amount; } });
+  $('slip').innerHTML = `<div class="scroll"><table><tr><th></th><th>Price</th><th>Discount</th><th>Tax</th><th>To pay</th></tr>${parts.map((p, i) => `<tr><td>${name(i)}${i < q.lines.length ? ' × ' + p.qty : ''}</td><td>${rs(p.gross)}</td><td>${rs(p.discount)}</td><td>${rs(p.tax)}</td><td>${rs(p.total)}</td></tr>`).join('')}</table></div>`
+    + rule('lines', 'Discount and tax of each product', 'see above') + rule('discount', 'Discount on the order', rs(q.discount)) + rule('tax', 'Tax', rs(q.tax)) + rule('total', 'Total', rs(q.total), 'total')
+    + rule('payments', 'Paid by gift card and second payment', q.payments.map(rs).join(' + ')) + rule('refunds', 'Paid back so far', `${rs(back)} of ${rs(q.total)}`)
+    + parts.map((p, i) => `<div class="refund"><span>${name(i)}, ${p.qty - done[i]} left</span><button type="button" data-r="${i},1">Refund 1</button><button type="button" data-r="${i},${p.qty - done[i]}"${p.qty === done[i] ? ' disabled' : ''}>Refund all</button></div>`).join('')
+    + (q.refunds.at(-1) === null ? '<p>Refused: there are not that many units left to refund.</p>' : q.refunds.length ? `<p>Last refund: ${rs(q.refunds.at(-1).amount)}, to the two payments as ${q.refunds.at(-1).toTenders.map(rs).join(' + ')}.</p>` : '')
+    + (refunds.length ? '<button type="button" id="undo">Undo all refunds</button>' : '');
+  proof();
+}
+function proof() {
+  const [text, names] = RULES[open];
+  $('dup').innerHTML = `<h2>The rule</h2><p>${text}</p>` + (names.length ? `<h2>Proved for every order</h2>` + names.map((n, i) => `<details${i ? '' : ' open'}><summary>${esc(theorems[n].says)}</summary><pre>${esc(theorems[n].statement)}</pre></details>`).join('') : '');
+}
+document.addEventListener('input', e => {
+  const { l, d } = e.target.dataset;
+  if (l) { const [i, k] = l.split(','); lines[i][k] = e.target.value; }
+  if (d) { const [i, k] = d.split(','); discounts[i][k] = e.target.value; }
+  refunds = []; update();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const { dl, dd, rule: key, r } = b.dataset;
+  if (key) { open = key; return slip(); }
+  if (r) { const [item, qty] = r.split(',').map(Number); if (last.refunds.at(-1) === null) refunds.pop(); refunds.push({ item, qty }); open = 'refunds'; return update(); }
+  if (b.id === 'undo') { refunds = []; return update(); }
+  if (b.id === 'addLine') lines.push(['99.00', 1, '18']); else if (b.id === 'addDisc') discounts.push(['percent', '5', '', 1]);
+  else if (b.id === 'flip') { discounts.reverse(); open = 'discount'; } else if (dl) { if (lines.length > 1) lines.splice(dl, 1); } else if (dd) discounts.splice(dd, 1); else return;
+  refunds = []; form(); update();
+});
+form(); update();
+</script></body></html>

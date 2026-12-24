@@ -52,11 +52,14 @@ export async function price(input) {
   });
   await calculator.applyPriceAdjustments(ctx, order, input.discounts.map(promotion), lines,
     { recalculateShipping: false, recalculateTax: true });
+  const sum = f => lines.reduce((a, l) => a + f(l), 0);
   // What placing the order records: the basis for order-level discount shares.
   for (const line of lines) line.orderPlacedQuantity = line.quantity;
   return {
     total: order.totalWithTax,
     lines: lines.map(l => l.proratedLinePriceWithTax),
+    // What the lines really had taken off, in the tax basis of the prices.
+    discount: input.taxInclusive ? sum(l => l.linePriceWithTax - l.proratedLinePriceWithTax) : sum(l => l.linePrice - l.proratedLinePrice),
     refundUnits: (i, qty, already) => lines[i].getRefundAmountForUnits(qty, already),
   };
 }

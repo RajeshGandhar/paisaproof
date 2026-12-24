@@ -2,3 +2,5 @@ node_modules/
 .lake/
 shops/*/run/
 *.log
+__pycache__/
+results/fast/

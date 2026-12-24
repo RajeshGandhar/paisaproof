@@ -1,0 +1,97 @@
+{
+ "claims": [
+  {
+   "id": "vendure-fixed-coupon-loses-value",
+   "shop": "Vendure",
+   "version": "3.9.0",
+   "report": "findings/vendure-fixed-coupon.md",
+   "title": "a fixed coupon worth the whole order leaves money to pay when tax rates differ",
+   "order": {
+    "taxInclusive": false,
+    "shipping": 0,
+    "lines": [
+     {
+      "unitPrice": 3,
+      "qty": 1,
+      "taxBp": 0
+     },
+     {
+      "unitPrice": 2,
+      "qty": 1,
+      "taxBp": 2800
+     }
+    ],
+    "discounts": [
+     {
+      "kind": "fixed",
+      "amount": 5
+     }
+    ]
+   },
+   "minimal": true,
+   "expected": 0,
+   "actual": 1,
+   "reproduced": true,
+   "how": "complete Vendure server on an in-memory database, through its Admin and Shop APIs",
+   "realisticOrder": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 10000,
+       "qty": 1,
+       "taxBp": 0
+      },
+      {
+       "unitPrice": 10000,
+       "qty": 1,
+       "taxBp": 2800
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "fixed",
+       "amount": 20000
+      }
+     ]
+    },
+    "subtotal": 20000,
+    "coupon": 20000,
+    "expected": 0,
+    "actual": 1228,
+    "discountGiven": 18772
+   },
+   "packageUnmodified": true,
+   "filesCompared": 2286
+  },
+  {
+   "id": "evershop-half-cent-rounds-down",
+   "shop": "EverShop",
+   "version": "2.4.0",
+   "report": "findings/evershop-half-cent.md",
+   "title": "an exact half cent of tax is rounded down because of floating point",
+   "order": {
+    "taxInclusive": false,
+    "shipping": 0,
+    "lines": [
+     {
+      "unitPrice": 290,
+      "qty": 1,
+      "taxBp": 500
+     }
+    ],
+    "discounts": []
+   },
+   "minimal": true,
+   "expected": 305,
+   "actual": 304,
+   "exactTaxTimes10000": 145000,
+   "shopLineTotal": 305,
+   "reproduced": true,
+   "how": "EverShop's own Cart class with its default settings; product rows come from memory instead of PostgreSQL",
+   "packageUnmodified": true,
+   "filesCompared": 13947
+  }
+ ]
+}

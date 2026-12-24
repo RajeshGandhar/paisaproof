@@ -63,6 +63,7 @@ export async function price(input) {
   return {
     total: minor(cart.getData('grand_total')),
     lines: items.map(i => minor(i.getData('line_total_with_discount_incl_tax'))),
+    discount: items.reduce((a, i) => a + minor(i.getData('discount_amount')), 0),
     refundUnits: null,   // an administrator types the refund amount; EverShop computes none per unit
   };
 }

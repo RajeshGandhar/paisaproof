@@ -1,0 +1,457 @@
+{
+ "medusa": {
+  "version": "2.25.4",
+  "orders": 20000,
+  "classes": {
+   "agree": 7944,
+   "fraction": 9465,
+   "rounding": 2591,
+   "large": 0,
+   "shopError": 0
+  },
+  "flags": {
+   "linesOff": 0,
+   "refundsOff": 0
+  },
+  "maxDiff": 1.9941600000020117,
+  "examples": {
+   "fraction (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 1,
+       "qty": 1,
+       "taxBp": 500
+      }
+     ],
+     "discounts": []
+    },
+    "engine": {
+     "total": 1,
+     "lines": [
+      1
+     ]
+    },
+    "shop": {
+     "total": 1.05,
+     "lines": [
+      1.05
+     ],
+     "refunds": [
+      1.05
+     ]
+    }
+   },
+   "rounding (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 1,
+       "qty": 1,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 5000
+      }
+     ]
+    },
+    "engine": {
+     "total": 0,
+     "lines": [
+      0
+     ]
+    },
+    "shop": {
+     "total": 0.5,
+     "lines": [
+      0.5
+     ],
+     "refunds": [
+      0.5
+     ]
+    }
+   },
+   "fraction (incl)": {
+    "order": {
+     "taxInclusive": true,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 1,
+       "qty": 1,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 200
+      }
+     ]
+    },
+    "engine": {
+     "total": 1,
+     "lines": [
+      1
+     ]
+    },
+    "shop": {
+     "total": 0.98,
+     "lines": [
+      0.98
+     ],
+     "refunds": [
+      0.98
+     ]
+    }
+   },
+   "rounding (incl)": {
+    "order": {
+     "taxInclusive": true,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 1,
+       "qty": 1,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 5000
+      }
+     ]
+    },
+    "engine": {
+     "total": 0,
+     "lines": [
+      0
+     ]
+    },
+    "shop": {
+     "total": 0.5,
+     "lines": [
+      0.5
+     ],
+     "refunds": [
+      0.5
+     ]
+    }
+   }
+  }
+ },
+ "evershop": {
+  "version": "2.4.0",
+  "orders": 20000,
+  "classes": {
+   "agree": 17936,
+   "fraction": 0,
+   "rounding": 2064,
+   "large": 0,
+   "shopError": 0
+  },
+  "flags": {
+   "linesOff": 1986,
+   "refundsOff": 0
+  },
+  "maxDiff": 2,
+  "examples": {
+   "rounding (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 2,
+       "qty": 1,
+       "taxBp": 500
+      },
+      {
+       "unitPrice": 5,
+       "qty": 1,
+       "taxBp": 2800
+      }
+     ],
+     "discounts": []
+    },
+    "engine": {
+     "total": 8,
+     "lines": [
+      2,
+      6
+     ]
+    },
+    "shop": {
+     "total": 9,
+     "lines": [
+      2,
+      6
+     ]
+    }
+   },
+   "linesOff (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 2,
+       "qty": 1,
+       "taxBp": 500
+      },
+      {
+       "unitPrice": 5,
+       "qty": 1,
+       "taxBp": 2800
+      }
+     ],
+     "discounts": []
+    },
+    "engine": {
+     "total": 8,
+     "lines": [
+      2,
+      6
+     ]
+    },
+    "shop": {
+     "total": 9,
+     "lines": [
+      2,
+      6
+     ]
+    }
+   },
+   "rounding (incl)": {
+    "order": {
+     "taxInclusive": true,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 715,
+       "qty": 5,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 9800
+      }
+     ]
+    },
+    "engine": {
+     "total": 71,
+     "lines": [
+      71
+     ]
+    },
+    "shop": {
+     "total": 72,
+     "lines": [
+      72
+     ]
+    }
+   }
+  }
+ },
+ "vendure": {
+  "version": "3.9.0",
+  "orders": 20000,
+  "classes": {
+   "agree": 15984,
+   "fraction": 0,
+   "rounding": 1957,
+   "large": 2059,
+   "shopError": 0
+  },
+  "flags": {
+   "linesOff": 0,
+   "refundsOff": 13072
+  },
+  "maxDiff": 43371,
+  "examples": {
+   "refundsOff (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 2,
+       "qty": 3,
+       "taxBp": 1200
+      }
+     ],
+     "discounts": []
+    },
+    "engine": {
+     "total": 7,
+     "lines": [
+      7
+     ]
+    },
+    "shop": {
+     "total": 7,
+     "lines": [
+      7
+     ],
+     "refunds": [
+      6
+     ]
+    }
+   },
+   "rounding (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 2,
+       "qty": 1,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 7500
+      }
+     ]
+    },
+    "engine": {
+     "total": 0,
+     "lines": [
+      0
+     ]
+    },
+    "shop": {
+     "total": 1,
+     "lines": [
+      1
+     ],
+     "refunds": [
+      1
+     ]
+    }
+   },
+   "large (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 29,
+       "qty": 1,
+       "taxBp": 0
+      },
+      {
+       "unitPrice": 53,
+       "qty": 6,
+       "taxBp": 2000
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "fixed",
+       "amount": 347
+      }
+     ]
+    },
+    "engine": {
+     "total": 0,
+     "lines": [
+      0,
+      0
+     ]
+    },
+    "shop": {
+     "total": 5,
+     "lines": [
+      5,
+      0
+     ],
+     "refunds": [
+      5,
+      0
+     ]
+    }
+   },
+   "refundsOff (incl)": {
+    "order": {
+     "taxInclusive": true,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 3,
+       "qty": 2,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 900
+      }
+     ]
+    },
+    "engine": {
+     "total": 5,
+     "lines": [
+      5
+     ]
+    },
+    "shop": {
+     "total": 5,
+     "lines": [
+      5
+     ],
+     "refunds": [
+      6
+     ]
+    }
+   },
+   "rounding (incl)": {
+    "order": {
+     "taxInclusive": true,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 1,
+       "qty": 1,
+       "taxBp": 0
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 5000
+      }
+     ]
+    },
+    "engine": {
+     "total": 0,
+     "lines": [
+      0
+     ]
+    },
+    "shop": {
+     "total": 1,
+     "lines": [
+      1
+     ],
+     "refunds": [
+      1
+     ]
+    }
+   }
+  }
+ }
+}

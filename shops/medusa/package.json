@@ -2,5 +2,5 @@
   "name": "paisaproof-shop-medusa",
   "private": true,
   "type": "module",
-  "dependencies": { "@medusajs/utils": "2.25.4" }
+  "dependencies": { "@medusajs/utils": "2.25.4", "@medusajs/promotion": "2.25.4" }
 }

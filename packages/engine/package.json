@@ -1,0 +1,12 @@
+{
+  "name": "@paisaproof/engine",
+  "version": "0.1.0",
+  "description": "Checkout maths compiled from proved Lean 4 definitions, callable from TypeScript",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "exports": "./src/index.ts",
+  "scripts": { "typecheck": "tsc -p .", "test": "node --test test/*.test.ts" },
+  "devDependencies": { "typescript": "7.1.2", "@types/node": "22.19.0" }
+}

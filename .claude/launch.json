@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "web", "runtimeExecutable": "node", "runtimeArgs": ["web/server.ts"], "port": 4173 } ] }

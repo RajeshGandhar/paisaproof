@@ -1,0 +1,10 @@
+name = "paisaproof"
+version = "0.1.0"
+defaultTargets = ["PaisaProof", "engine"]
+
+[[lean_lib]]
+name = "PaisaProof"
+
+[[lean_exe]]
+name = "engine"
+root = "Main"

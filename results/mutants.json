@@ -1,0 +1,95 @@
+{
+ "realEnginePasses": true,
+ "mutants": 7,
+ "caught": 7,
+ "theoremsCovered": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5"
+ ],
+ "real": {
+  "name": "real engine",
+  "proofsHold": true,
+  "counterexamples": {
+   "T1": "none",
+   "T2": "none",
+   "T3": "none",
+   "T4": "none",
+   "T5": "none"
+  }
+ },
+ "details": [
+  {
+   "name": "share-rounded-alone",
+   "theorem": "T1",
+   "breaks": "Each line's discount share is rounded on its own",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 3: { lines := [{ unitPrice := 16467, qty := 3, taxBp := 2000 }, { unitPrice := 85628, qty := 4, taxBp := 825 }, { unitPrice := 173, qty := 5, taxBp := 2000 }, { unitPrice := 140, qty := 10, taxBp := 500 }, { unitPrice := 68, qty := 10, taxBp := 500 }], discounts := [{ kind := PaisaProof.Kind.fixed 3900, cap := some 1316, priority := 1 }], taxInclusive := true, shipping := 0, shippingTaxBp := 2800, tenders := [1524, 41990] } requests [{ item := 3, qty := 0 }, { item := 1, qty := 4 }, { item := 5, qty := 5 }, { item := 4, qty := 0 }]"
+  },
+  {
+   "name": "no-final-tender",
+   "theorem": "T1",
+   "breaks": "A split payment stops after the offered amounts",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 0: { lines := [{ unitPrice := 325, qty := 8, taxBp := 1800 }, { unitPrice := 6320960, qty := 5, taxBp := 0 }, { unitPrice := 150819, qty := 11, taxBp := 0 }], discounts := [{ kind := PaisaProof.Kind.percent 3404, cap := some 2351, priority := 2 }, { kind := PaisaProof.Kind.percent 2411, cap := none, priority := 1 }], taxInclusive := true, shipping := 904, shippingTaxBp := 0, tenders := [47930] } requests [{ item := 2, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 2 }]"
+  },
+  {
+   "name": "refund-unit-price",
+   "theorem": "T2",
+   "breaks": "A refund is quantity times the rounded unit price",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 0: { lines := [{ unitPrice := 325, qty := 8, taxBp := 1800 }, { unitPrice := 6320960, qty := 5, taxBp := 0 }, { unitPrice := 150819, qty := 11, taxBp := 0 }], discounts := [{ kind := PaisaProof.Kind.percent 3404, cap := some 2351, priority := 2 }, { kind := PaisaProof.Kind.percent 2411, cap := none, priority := 1 }], taxInclusive := true, shipping := 904, shippingTaxBp := 0, tenders := [47930] } requests [{ item := 2, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 2 }]"
+  },
+  {
+   "name": "refund-forgets-history",
+   "theorem": "T2",
+   "breaks": "A refund request is checked against the ordered quantity only",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 0: { lines := [{ unitPrice := 325, qty := 8, taxBp := 1800 }, { unitPrice := 6320960, qty := 5, taxBp := 0 }, { unitPrice := 150819, qty := 11, taxBp := 0 }], discounts := [{ kind := PaisaProof.Kind.percent 3404, cap := some 2351, priority := 2 }, { kind := PaisaProof.Kind.percent 2411, cap := none, priority := 1 }], taxInclusive := true, shipping := 904, shippingTaxBp := 0, tenders := [47930] } requests [{ item := 2, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 2 }]"
+  },
+  {
+   "name": "refund-floor-each-part",
+   "theorem": "T3",
+   "breaks": "Each partial refund is rounded down on its own",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 0: { lines := [{ unitPrice := 325, qty := 8, taxBp := 1800 }, { unitPrice := 6320960, qty := 5, taxBp := 0 }, { unitPrice := 150819, qty := 11, taxBp := 0 }], discounts := [{ kind := PaisaProof.Kind.percent 3404, cap := some 2351, priority := 2 }, { kind := PaisaProof.Kind.percent 2411, cap := none, priority := 1 }], taxInclusive := true, shipping := 904, shippingTaxBp := 0, tenders := [47930] } requests [{ item := 2, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 0 }, { item := 1, qty := 0 }, { item := 0, qty := 2 }]"
+  },
+  {
+   "name": "no-discount-limit",
+   "theorem": "T4",
+   "breaks": "Stacked discounts are not limited to the amount they apply to",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 14: { lines := [{ unitPrice := 5052271, qty := 6, taxBp := 0 }, { unitPrice := 86, qty := 4, taxBp := 825 }, { unitPrice := 51320, qty := 0, taxBp := 500 }, { unitPrice := 73, qty := 6, taxBp := 2800 }], discounts := [{ kind := PaisaProof.Kind.percent 11880, cap := none, priority := 0 }], taxInclusive := false, shipping := 2875, shippingTaxBp := 825, tenders := [25492, 44443] } requests [{ item := 5, qty := 2 }, { item := 1, qty := 3 }, { item := 1, qty := 0 }, { item := 4, qty := 1 }, { item := 0, qty := 5 }, { item := 1, qty := 3 }]"
+  },
+  {
+   "name": "discounts-chained",
+   "theorem": "T5",
+   "breaks": "Equal-priority discounts are applied one after another",
+   "proofFails": true,
+   "failsIn": [
+    "PaisaProof/Lemmas.lean"
+   ],
+   "counterexample": "order 23: { lines := [{ unitPrice := 67939, qty := 11, taxBp := 1200 }, { unitPrice := 72, qty := 7, taxBp := 1200 }, { unitPrice := 99116, qty := 3, taxBp := 1200 }, { unitPrice := 7661478, qty := 4, taxBp := 0 }], discounts := [{ kind := PaisaProof.Kind.percent 6797, cap := none, priority := 1 }, { kind := PaisaProof.Kind.fixed 13891, cap := some 1142, priority := 1 }, { kind := PaisaProof.Kind.fixed 11063, cap := none, priority := 2 }], taxInclusive := false, shipping := 0, shippingTaxBp := 2000, tenders := [] } requests [{ item := 3, qty := 4 }]"
+  }
+ ]
+}

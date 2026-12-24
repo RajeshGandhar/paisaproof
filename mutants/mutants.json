@@ -1,0 +1,17 @@
+[
+ { "name": "share-rounded-alone", "theorem": "T1", "breaks": "Each line's discount share is rounded on its own",
+   "find": "(upTo D S (acc + l.gross) - upTo D S acc)", "replace": "(roundHalfUp (D * l.gross) S)" },
+ { "name": "no-final-tender", "theorem": "T1", "breaks": "A split payment stops after the offered amounts",
+   "find": "  | [] => [due]", "replace": "  | [] => []" },
+ { "name": "refund-unit-price", "theorem": "T2", "breaks": "A refund is quantity times the rounded unit price",
+   "find": "upTo i.total i.qty (i.done + q) - upTo i.total i.qty i.done", "replace": "q * roundHalfUp i.total i.qty" },
+ { "name": "refund-forgets-history", "theorem": "T2", "breaks": "A refund request is checked against the ordered quantity only",
+   "find": "if i.done + q ≤ i.qty then", "replace": "if q ≤ i.qty then" },
+ { "name": "refund-floor-each-part", "theorem": "T3", "breaks": "Each partial refund is rounded down on its own",
+   "find": "upTo i.total i.qty (i.done + q) - upTo i.total i.qty i.done", "replace": "upTo i.total i.qty q" },
+ { "name": "no-discount-limit", "theorem": "T4", "breaks": "Stacked discounts are not limited to the amount they apply to",
+   "find": "min base (ds.map (·.ask base)).sum", "replace": "(ds.map (·.ask base)).sum" },
+ { "name": "discounts-chained", "theorem": "T5", "breaks": "Equal-priority discounts are applied one after another",
+   "find": "min base (ds.map (·.ask base)).sum",
+   "replace": "(ds.foldl (fun (s : Nat × Nat) d => (s.1 - min s.1 (d.ask s.1), s.2 + min s.1 (d.ask s.1))) (base, 0)).2" }
+]

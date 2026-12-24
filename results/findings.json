@@ -89,7 +89,7 @@
    "exactTaxTimes10000": 145000,
    "shopLineTotal": 305,
    "reproduced": true,
-   "how": "EverShop's own Cart class with its default settings; product rows come from memory instead of PostgreSQL",
+   "how": "EverShop's own Cart class with its default rounding settings and prices entered without tax; product rows come from memory instead of PostgreSQL",
    "packageUnmodified": true,
    "filesCompared": 13947
   }

@@ -55,6 +55,9 @@ def main():
     start = time.time()
     print(f"PaisaProof acceptance checks{' (FAST: reduced sizes, not the acceptance run)' if FAST else ''}\n", flush=True)
     shutil.rmtree(LEAN / ".lake", ignore_errors=True)
+    if (LEAN / ".lake").exists():   # an old executable would make the later checks meaningless
+        print("FAIL  the old build in lean/.lake cannot be deleted. Stop any program that uses the engine, such as web/server.ts.")
+        return 1
     for n in ["audit.json", "mutants.json", "agree.json", "fuzz.json", "findings.json"]:   # made again from nothing
         (RESULTS / n).unlink(missing_ok=True)
     if not install():

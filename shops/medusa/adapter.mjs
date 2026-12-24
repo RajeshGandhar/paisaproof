@@ -38,14 +38,18 @@ export async function price(input) {
     });
   }
   const priced = decorateCartTotals(cart());
+  const asked = new Map();   // the answer depends only on line and quantity, so ask Medusa once for each pair
   return {
     total: minor(priced.total),
     lines: priced.items.map(i => minor(i.total)),
     // The amount Medusa reports for `qty` requested units: per-unit net total times quantity.
     refundUnits: (i, qty) => {
+      const key = i + ':' + qty;
+      if (asked.has(key)) return asked.get(key);
       const c = cart();
       c.items[i].detail = { return_requested_quantity: qty };
-      return minor(decorateCartTotals(c).items[i].return_requested_total);
+      asked.set(key, minor(decorateCartTotals(c).items[i].return_requested_total));
+      return asked.get(key);
     },
   };
 }

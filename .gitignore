@@ -1,0 +1,4 @@
+node_modules/
+.lake/
+shops/*/run/
+*.log

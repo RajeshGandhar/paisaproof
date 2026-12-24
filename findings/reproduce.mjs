@@ -81,7 +81,7 @@ const claims = [{
   order: e.order, minimal: e.minimal, expected: eEngine.total, actual: Math.round(eShop.total),
   exactTaxTimes10000: l.unitPrice * l.qty * l.taxBp, shopLineTotal: Math.round(eShop.lines[0]),
   reproduced: (l.unitPrice * l.qty * l.taxBp) % 10000 === 5000 && eEngine.total - Math.round(eShop.total) === 1,
-  how: "EverShop's own Cart class with its default settings; product rows come from memory instead of PostgreSQL",
+  how: "EverShop's own Cart class with its default rounding settings and prices entered without tax; product rows come from memory instead of PostgreSQL",
   packageUnmodified: checkE.ok, filesCompared: checkE.files,
 }];
 const dir = process.env.PAISAPROOF_RESULTS ?? join(root, 'results');

@@ -99,6 +99,8 @@ def main():
            f"{sum(c['reproduced'] for c in claims)} of {len(claims)} claimed bugs reproduced"
            + "".join(f"\n      {c['shop']} {c['version']}: {c['title']}: expected {c['expected']}, actual {c['actual']}" for c in claims))
 
+    code, out = run([sys.executable, "tools/report.py", "--check"])
+    report("Extra: every generated number in README.md, TRIAGE.md and the chart matches results/", code == 0, out.strip())
     missing = [p for p in FINISHED if not (ROOT / p).exists()]
     report("Extra: every file CLAUDE.md asks for exists", not missing, f"{len(FINISHED) - len(missing)} of {len(FINISHED)} present {missing or ''}")
     print(f"\n{sum(rows)} of {len(rows)} passed in {time.time() - start:.0f} s")

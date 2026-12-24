@@ -3,8 +3,8 @@
 ## Architecture
 
 ```
-lean/PaisaProof/   Money, Discount, Allocate, Tax, Order, Refund   (definitions + theorems)
-lean/Main.lean     JSON-lines executable compiled from those definitions
+lean/PaisaProof/   Model (all definitions), Lemmas, Theorems; Gen, Props, Wire support testing and the executable
+lean/Main.lean     executable compiled from those definitions; one order per line, plain numbers
 packages/engine/   TypeScript package: encodes orders, talks to the executable. No price maths.
 shops/<name>/      one pinned install + one adapter per shop
 fuzz/              generator, runner, shrinker, triage
@@ -19,7 +19,7 @@ verify.py          runs every acceptance check
 - **Discounts** are percentage or fixed, with an optional cap and a priority. All discounts of one priority are computed on the same base and added; the sum is limited to that base; the next priority starts from what is left.
 - **Allocation** of an order discount `D` over line amounts with sum `S` uses cumulative floors: `share_i = floor(D*P_i/S) - floor(D*P_(i-1)/S)`, where `P_i` is the running sum. The shares telescope to `D`, and no share exceeds its line.
 - **Tax** is per line, half-up, exclusive or inclusive. Shipping is one more taxable part.
-- **Payments**: tenders must add up to the total. A refund is spread over tenders by the same cumulative rule.
+- **Payments**: tenders must add up to the total. A refund goes to the first tender until it is empty, then the next (decision 12).
 - **Refunds** by quantity: units `r+1..r+q` of a line worth `T` with `n` units give `floor(T*(r+q)/n) - floor(T*r/n)`.
 
 ## Theorems to prove
@@ -53,6 +53,6 @@ T4 needs care. On natural numbers "total >= 0" is true for free, so the theorem 
 5. Adapters, fuzzer, shrinker, triage.
 6. Mutants, web page, verify.py, documents, CI.
 
-## Toolchain found on this machine (2026-12-24)
+## Toolchain (2026-12-24)
 
-Node 26.15.1 and Git are present. **Lean and Python are not installed.** The kit's README asks the owner to install both first, so steps 3 onwards wait for that.
+Node 26.15.1, Git, Python 3.13.17 and Lean 4.37.1. Lean core only, without Mathlib.

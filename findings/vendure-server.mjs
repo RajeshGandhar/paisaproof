@@ -1,5 +1,6 @@
 // Starts a complete, unmodified Vendure server (in-memory SQLite, Vendure's own test launcher), creates two products and a
 // coupon through the Admin API, and shops through the Shop API. Nothing in Vendure is stubbed or replaced.
+process.env.VENDURE_DISABLE_TELEMETRY = 'true';   // Vendure sends anonymous usage data on start unless this is set
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';

@@ -1,0 +1,26 @@
+# The same checks as verify.py with fewer random orders. The full run is `python verify.py`.
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python verify.py --fast
+      - run: python tools/report.py --check
+      - run: npx tsc -p .
+        working-directory: packages/engine

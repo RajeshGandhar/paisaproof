@@ -42,7 +42,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.5 Consolas,"Cascad
 .refund button{padding:4px 10px}
 #err{color:var(--bad);font-weight:600;min-height:1.5em}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.dup{position:static;border-left:0;border-top:6px dotted var(--desk)}}
-@media(max-width:520px){.disc .row{grid-template-columns:1fr 1fr 34px}}
+@media(max-width:520px){.disc .row{grid-template-columns:1fr 1fr 34px;margin-bottom:16px}.disc .row .x{grid-column:3;grid-row:1}}
 </style>
 </head>
 <body><main>
@@ -106,6 +106,7 @@ function slip() {
   const q = last, name = i => i < q.lines.length ? `Product ${i + 1}` : 'Shipping';
   const parts = [...q.lines, q.shipping], done = parts.map(() => 0);
   let back = 0;
+  const a = document.activeElement, held = !a?.closest('#slip') ? '' : a.dataset.rule ? `[data-rule=${a.dataset.rule}]` : a.dataset.r ? `[data-r^="${a.dataset.r.split(',')[0]},"]` : '#undo';   // redrawing must not lose the keyboard position
   q.refunds.forEach((r, k) => { if (r) { done[refunds[k].item] += refunds[k].qty; back += r.amount; } });
   $('slip').innerHTML = `<div class="scroll"><table><tr><th></th><th>Price</th><th>Discount</th><th>Tax</th><th>To pay</th></tr>${parts.map((p, i) => `<tr><td>${name(i)}${i < q.lines.length ? ' × ' + p.qty : ''}</td><td>${rs(p.gross)}</td><td>${rs(p.discount)}</td><td>${rs(p.tax)}</td><td>${rs(p.total)}</td></tr>`).join('')}</table></div>`
     + rule('lines', 'Discount and tax of each product', 'see above') + rule('discount', 'Discount on the order', rs(q.discount)) + rule('tax', 'Tax', rs(q.tax)) + rule('total', 'Total', rs(q.total), 'total')
@@ -113,6 +114,7 @@ function slip() {
     + parts.map((p, i) => `<div class="refund"><span>${name(i)}, ${p.qty - done[i]} left</span><button type="button" data-r="${i},1">Refund 1</button><button type="button" data-r="${i},${p.qty - done[i]}"${p.qty === done[i] ? ' disabled' : ''}>Refund all</button></div>`).join('')
     + (q.refunds.at(-1) === null ? '<p>Refused: there are not that many units left to refund.</p>' : q.refunds.length ? `<p>Last refund: ${rs(q.refunds.at(-1).amount)}, to the two payments as ${q.refunds.at(-1).toTenders.map(rs).join(' + ')}.</p>` : '')
     + (refunds.length ? '<button type="button" id="undo">Undo all refunds</button>' : '');
+  if (held) (document.querySelector(`#slip ${held}:not(:disabled)`) ?? document.querySelector('#slip [data-rule=refunds]')).focus();
   proof();
 }
 function proof() {

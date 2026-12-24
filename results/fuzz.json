@@ -1,19 +1,21 @@
 {
  "medusa": {
   "version": "2.25.4",
-  "orders": 20000,
+  "orders": 100000,
   "classes": {
-   "agree": 7944,
-   "fraction": 9465,
-   "rounding": 2591,
-   "large": 0,
+   "agree": 40067,
+   "fraction": 46863,
+   "rounding": 13070,
+   "discountLost": 0,
+   "spread": 0,
+   "unexplained": 0,
    "shopError": 0
   },
   "flags": {
    "linesOff": 0,
    "refundsOff": 0
   },
-  "maxDiff": 1.9941600000020117,
+  "maxDiff": 2.2307200000068406,
   "examples": {
    "fraction (excl)": {
     "order": {
@@ -150,19 +152,21 @@
  },
  "evershop": {
   "version": "2.4.0",
-  "orders": 20000,
+  "orders": 100000,
   "classes": {
-   "agree": 17936,
+   "agree": 90125,
    "fraction": 0,
-   "rounding": 2064,
-   "large": 0,
+   "rounding": 9875,
+   "discountLost": 0,
+   "spread": 0,
+   "unexplained": 0,
    "shopError": 0
   },
   "flags": {
-   "linesOff": 1986,
+   "linesOff": 9599,
    "refundsOff": 0
   },
-  "maxDiff": 2,
+  "maxDiff": 2.0000000000582077,
   "examples": {
    "rounding (excl)": {
     "order": {
@@ -265,17 +269,19 @@
  },
  "vendure": {
   "version": "3.9.0",
-  "orders": 20000,
+  "orders": 100000,
   "classes": {
-   "agree": 15984,
+   "agree": 80388,
    "fraction": 0,
-   "rounding": 1957,
-   "large": 2059,
+   "rounding": 9480,
+   "discountLost": 2074,
+   "spread": 8058,
+   "unexplained": 0,
    "shopError": 0
   },
   "flags": {
    "linesOff": 0,
-   "refundsOff": 13072
+   "refundsOff": 65385
   },
   "maxDiff": 43371,
   "examples": {
@@ -342,26 +348,68 @@
      ]
     }
    },
-   "large (excl)": {
+   "spread (excl)": {
     "order": {
      "taxInclusive": false,
      "shipping": 0,
      "lines": [
       {
-       "unitPrice": 29,
-       "qty": 1,
+       "unitPrice": 230,
+       "qty": 3,
        "taxBp": 0
       },
       {
-       "unitPrice": 53,
-       "qty": 6,
-       "taxBp": 2000
+       "unitPrice": 653,
+       "qty": 2,
+       "taxBp": 1200
+      }
+     ],
+     "discounts": [
+      {
+       "kind": "percent",
+       "bp": 6900
+      }
+     ]
+    },
+    "engine": {
+     "total": 668,
+     "lines": [
+      214,
+      454
+     ]
+    },
+    "shop": {
+     "total": 663,
+     "lines": [
+      249,
+      414
+     ],
+     "refunds": [
+      249,
+      414
+     ]
+    }
+   },
+   "discountLost (excl)": {
+    "order": {
+     "taxInclusive": false,
+     "shipping": 0,
+     "lines": [
+      {
+       "unitPrice": 22,
+       "qty": 5,
+       "taxBp": 500
+      },
+      {
+       "unitPrice": 50,
+       "qty": 7,
+       "taxBp": 0
       }
      ],
      "discounts": [
       {
        "kind": "fixed",
-       "amount": 347
+       "amount": 460
       }
      ]
     },
@@ -375,12 +423,12 @@
     "shop": {
      "total": 5,
      "lines": [
-      5,
-      0
+      0,
+      5
      ],
      "refunds": [
-      5,
-      0
+      0,
+      7
      ]
     }
    },

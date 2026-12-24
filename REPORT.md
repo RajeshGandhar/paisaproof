@@ -35,4 +35,4 @@ The numbers are in [README.md](README.md) and [results/](results/). In short:
 - The random orders do not follow real sales. Counts must not be read as "x% of real orders".
 - The CI file was written from the current documentation of its actions, but has never run, because nothing was pushed.
 - No model evaluation exists: SPEC.md asks for none, and no API key was set. Model results: not run.
-- Everything was tested on one Windows machine.
+- Everything was tested on one Windows machine. The checks were also run at reduced size from a fresh clone; installing the shops there was by far the slowest step, because the machine was busy with other work.

@@ -20,6 +20,8 @@ rows = []
 
 def report(name, ok, measured):
     rows.append(ok)
+    if FAST and name[:2] in ("4.", "5."):
+        name = f"[reduced size] {name}"
     print(f"{'PASS' if ok else 'FAIL'}  {name}\n      {measured}", flush=True)
 
 

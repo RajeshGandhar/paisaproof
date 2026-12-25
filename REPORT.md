@@ -33,6 +33,6 @@ The numbers are in [README.md](README.md) and [results/](results/). In short:
 - WooCommerce was not tested. It needs PHP and a database.
 - Neither bug report was sent. That is left to the owner.
 - The random orders do not follow real sales. Counts must not be read as "x% of real orders".
-- The CI file was written from the current documentation of its actions, but has never run, because nothing was pushed.
+- The CI file was written from the current documentation of its actions and had never run while the project was being built, because nothing was pushed. It first ran on GitHub on 25 December 2026 and passed. How its runs end now is on the repository's Actions page.
 - No model evaluation exists: SPEC.md asks for none, and no API key was set. Model results: not run.
 - The published numbers are from one Windows machine. The checks were also run at reduced size from a fresh clone; installing the shops there was by far the slowest step, because the machine was busy with other work. A reviewing session then repeated the full `python verify.py` on Linux, from a fresh clone: every check passed, and every file in `results/` came out byte for byte as it is published here. It also read the ten theorem statements for hidden conditions. Eight hold for every order with no condition at all. The two full-refund theorems ask that the requests cover every unit and the shipping, which is what they are about.

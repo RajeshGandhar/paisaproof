@@ -16,6 +16,32 @@ The orders are synthetic, so these counts say how often the rule breaks in this 
 A second, smaller bug is in EverShop: [an exact half cent of tax is rounded down](findings/evershop-half-cent.md). The other
 differences fit a rule the shop chose, or are small enough for rounding at another step. [TRIAGE.md](findings/TRIAGE.md) explains each class.
 
+## In plain words
+
+**What it does.** PaisaProof works out what an order costs after discounts, tax and shipping, and what each refund should be. Its money rules are proved mathematically, so they hold for every order the engine can describe and not only for the ones somebody thought of testing.
+
+**Who it is for**
+
+- Developers who build checkouts, carts, coupons or refunds.
+- Teams running an open source shop who want to know where rounding goes wrong.
+- Anyone who wants a small, readable example of Lean 4 used on an everyday business problem.
+
+**Why it is useful.** One lost paisa per order is hard to notice and hard to explain to an accountant. With a proved engine as the reference, a wrong total in another shop shows up as a difference you can look at.
+
+**How it works**
+
+1. Money is counted in whole paise or cents, never in decimals.
+2. Discounts and refunds are split between the items by one rounding rule, chosen so that the parts always add up to the whole.
+3. That rule and the money rules are written in Lean 4, which checks the proofs.
+4. The program compiled from the same Lean file does the pricing. The TypeScript package and the web page call it, so there is no second copy of the maths.
+5. Random orders are priced by real shop software and by the engine, and every difference is sorted into a known kind or reported as a bug.
+
+**How to use it**
+
+1. **Look:** start the page below, build an order and click a row to read the rule behind it.
+2. **Use it in code:** call the TypeScript package as shown in the quick start.
+3. **Read the bugs it found:** [findings/](findings/TRIAGE.md) explains each kind of difference.
+
 ## Quick start
 
 You need [Node](https://nodejs.org) 22.18 or newer and [elan](https://lean-lang.org/install/), the Lean version manager. The first `lake build` also downloads the pinned Lean version. That is a large file: with Lean already present, all steps fit in five minutes, but on a slow line the download alone can take longer.

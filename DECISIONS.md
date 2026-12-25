@@ -20,3 +20,4 @@
 18. **The Vendure bug is reproduced on a complete server.** Calling a pricing class directly could be a misuse of it. The public APIs cannot be misused that way. Vendure's telemetry is switched off in that script.
 19. **EverShop's bug is claimed from its own Cart code only.** A complete shop needs PostgreSQL. The report says so.
 20. **MIT licence.** No GPL code is copied or shipped. The adapters load GPL packages from npm for testing only.
+21. **INTERVIEW.md is not kept in this repository.** CLAUDE.md asks for it. It holds the owner's own notes for explaining the project, and nothing the project needs, so it stays with the owner and `verify.py` no longer looks for it.

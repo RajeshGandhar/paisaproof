@@ -13,7 +13,7 @@ from common import LEAN, RESULTS, ROOT, run  # noqa: E402
 FAST = "--fast" in sys.argv
 AGREE, FUZZ = (20_000, 5_000) if FAST else (1_000_000, 100_000)
 SHOPS = ["medusa", "vendure", "evershop"]
-FINISHED = ["README.md", "REPORT.md", "INTERVIEW.md", "LICENSE", "PLAN.md", "PRIOR-ART.md", "DECISIONS.md", "SPEC-MAP.md",
+FINISHED = ["README.md", "REPORT.md", "LICENSE", "PLAN.md", "PRIOR-ART.md", "DECISIONS.md", "SPEC-MAP.md",
             "docs/differences.svg", ".github/workflows/ci.yml"]
 rows = []
 

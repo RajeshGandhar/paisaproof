@@ -72,6 +72,7 @@ For every order, with no `sorry` and no added axioms:
 
 This project was built with Claude Code. The proofs are checked by Lean's kernel, and replayed with `leanchecker`. The numbers above are written from `results/` by
 `tools/report.py`. The two bug reports were reproduced by script. No person has reviewed the code yet, and no report has been sent to the shops.
+A second Claude Code session reviewed it on 2026-12-25 and repeated the full run on Linux; [REPORT.md](REPORT.md) says what it found.
 
 ## Limits
 
